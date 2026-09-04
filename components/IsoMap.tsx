@@ -6,22 +6,11 @@ import { useEffect, useRef } from "react";
 import type { Feature, FeatureCollection } from "@/lib/types";
 
 // Heller City-Basemap (CARTO Voyager, keyless) — Muster aus cool-city-guide.
-const STYLE: maplibregl.StyleSpecification = {
-  version: 8,
-  sources: {
-    base: {
-      type: "raster",
-      tileSize: 256,
-      tiles: [
-        "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-        "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-        "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-      ],
-      attribution: "© OpenStreetMap-Mitwirkende © CARTO",
-    },
-  },
-  layers: [{ id: "base", type: "raster", source: "base" }],
-};
+// Vektor-Style statt Raster-Kacheln: CARTO rendert seit 26.08.2026 ein Wasserzeichen
+// "API KEY REQUIRED" IN die keylosen Raster-Kacheln (HTTP 200, gueltiges PNG, der
+// Fehler steckt im Bild). Der Vektor-Style ist weiterhin keyless und wasserzeichenfrei.
+// Attribution liefert die tiles.json der Quelle automatisch.
+const STYLE = "https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json";
 
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
 
